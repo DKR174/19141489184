@@ -1,0 +1,217 @@
+/* Estilos románticos para la carta */
+:root {
+    --bg1: #ff9a9e;
+    --bg2: #fad0c4;
+    --card-bg: rgba(255, 255, 255, 0.85);
+    --accent: #ff4d6d;
+    --muted: #6b6b6b;
+}
+
+* {
+    box-sizing: border-box
+}
+
+html,
+body {
+    height: 100%
+}
+
+body {
+    margin: 0;
+    font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    background: linear-gradient(135deg, var(--bg1), var(--bg2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem;
+    -webkit-font-smoothing: antialiased;
+}
+
+.stage {
+    width: 80%;
+    max-width: 920px
+}
+
+/* make particles relative to the stage */
+.stage {
+    position: relative;
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: 18px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    backdrop-filter: blur(6px);
+    overflow: hidden;
+}
+
+.card-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center
+}
+
+.heart {
+    font-size: 44px;
+    color: var(--accent);
+    transform: translateY(0);
+    animation: beat 1s infinite alternate;
+}
+
+@keyframes beat {
+    to {
+        transform: scale(1.12)
+    }
+}
+
+.title {
+    font-family: 'Great Vibes', serif;
+    font-size: 44px;
+    margin: 0;
+    color: #7b1031
+}
+
+.subtitle {
+    color: var(--muted);
+    margin-top: 6px;
+    margin-bottom: 18px
+}
+
+.card-body {
+    padding: 1rem 0
+}
+
+.message {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #3b2b2b;
+}
+
+.controls {
+    margin-top: 18px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center
+}
+
+.btn {
+    background: var(--accent);
+    border: none;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.12);
+    transition: transform .14s ease
+}
+
+.btn:active {
+    transform: translateY(1px)
+}
+
+.btn.outline {
+    background: transparent;
+    color: var(--accent);
+    border: 2px solid rgba(255, 77, 109, 0.12)
+}
+
+.note {
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center
+}
+
+.card-footer {
+    margin-top: 18px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px
+}
+
+.signature {
+    color: var(--accent);
+    font-weight: 700
+}
+
+/* partículas (corazones) */
+.particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none
+}
+
+.particle {
+    position: absolute;
+    font-size: 20px;
+    animation: rise 2000ms linear forwards;
+    opacity: 0
+}
+
+/* poem styles */
+.poem {
+    padding: 10px 14px;
+    border-left: 2px solid rgba(123, 16, 49, 0.08);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.45));
+    border-radius: 10px;
+    font-family: 'Georgia', serif;
+    font-size: 15px;
+    color: #3b2b2b;
+    white-space: pre-wrap;
+}
+
+/* gallery */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+}
+
+.photo-card {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+}
+
+.photo-card svg {
+    width: 100%;
+    height: 120px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+/* accessible link-like buttons */
+.controls a.btn {
+    display: inline-block;
+    text-decoration: none;
+    line-height: 1;
+}
+
+@keyframes rise {
+    0% {
+        transform: translateY(0) scale(0.6);
+        opacity: 1
+    }
+
+    100% {
+        transform: translateY(-300px) translateX(40px) rotate(20deg) scale(1.2);
+        opacity: 0
+    }
+}
+
+/* responsive */
+@media (max-width:520px) {
+    .title {
+        font-size: 34px
+    }
+
+    .message {
+        font-size: 16px
+    }
+}
